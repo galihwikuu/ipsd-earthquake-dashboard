@@ -150,7 +150,7 @@ with tab_map:
     if df_filtered.empty:
         st.info("Tidak ada data untuk dipetakan.")
     else:
-        fig_map = px.scatter_mapbox(
+        fig_map = px.scatter_map(
             df_filtered,
             lat="latitude",
             lon="longitude",
@@ -162,7 +162,7 @@ with tab_map:
             height=550,
             title="Peta Interaktif Episentrum Gempa"
         )
-        fig_map.update_layout(mapbox_style="open-street-map")
+        fig_map.update_layout(map_style="open-street-map")
         st.plotly_chart(fig_map, use_container_width=True)
 
 with tab_explorer:
